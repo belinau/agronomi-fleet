@@ -8,7 +8,7 @@ Sensors:   DHT22 (temperature + humidity), battery ADC
 # ---- Node identity ----
 NODE_NAME = "SN-AIR-01"
 DEVICE_TYPE = "sensor_node"
-FIRMWARE_VERSION = "2.7.1-mr"
+FIRMWARE_VERSION = "2.7.2-mr"
 
 # ---- WiFi ----
 WIFI_SSID = ""
@@ -38,14 +38,14 @@ DEBUG = 1
 
 # ---- RNS interfaces ----
 CONFIG = {
-    "loglevel": 2,
+    "loglevel": 6,
     "enable_transport": True,
     "interfaces": [
         {
             "type": "RNodeBLEInterface",
             "name": "RNode BLE",
-            "target_name": "",            # auto-discover by NUS UUID
-            "pairing_passkey": 0,         # overwritten from ble_pin.txt at boot
+            "target_name": "",  # auto-discover by NUS UUID
+            "pairing_passkey": 0,  # overwritten from ble_pin.txt at boot
             "frequency": 868000000,
             "bandwidth": 125000,
             "spreadingfactor": 11,

@@ -220,6 +220,7 @@ class FarmHub:
         self.cmd_dest = RNS.Destination(
             self.identity, RNS.Destination.IN, RNS.Destination.SINGLE, "farm", "hub"
         )
+        self.cmd_dest.set_proof_strategy(RNS.Destination.PROVE_ALL)
         self.cmd_dest.set_packet_callback(self._on_packet_received)
 
         # Announce discovery
