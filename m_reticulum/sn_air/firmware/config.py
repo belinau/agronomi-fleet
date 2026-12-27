@@ -8,7 +8,7 @@ Sensors:   DHT22 (temperature + humidity), battery ADC
 # ---- Node identity ----
 NODE_NAME = "SN-AIR-01"
 DEVICE_TYPE = "sensor_node"
-FIRMWARE_VERSION = "2.7.2-mr"
+FIRMWARE_VERSION = "2.7.3-mr"
 
 # ---- WiFi ----
 WIFI_SSID = ""
@@ -63,7 +63,7 @@ CONFIG = {
         {
             "type": "TCPClientInterface",
             "name": "Field node to AgroNomi TCP",
-            "target_host": "Urbans-Mac-mini.local",
+            "target_host": "biotop.local",
             "target_port": 4243,
             "enabled": True,
         },

@@ -1,0 +1,5 @@
+# AgroNomi Fleet — stable symlink for the RNode (RAKwireless WisCore RAK4631).
+# Any RAK4631 board (VID 239a PID 8029, Adafruit bootloader ID) exposes the
+# serial console at interface 0; bind it to /dev/rnode so the hub's RNS
+# config survives a board swap or USB re-enumeration.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="239a", ATTRS{idProduct}=="8029", GROUP="dialout", MODE="0660", SYMLINK+="rnode"

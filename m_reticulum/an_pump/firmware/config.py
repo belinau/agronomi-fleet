@@ -8,7 +8,7 @@ Actuator:  pump relay (active HIGH)
 # ---- Node identity ----
 NODE_NAME = "AN-PUMP-01"
 DEVICE_TYPE = "pump_node"
-FIRMWARE_VERSION = "2.0.1-mr"
+FIRMWARE_VERSION = "2.0.2-mr"
 
 # ---- WiFi ----
 WIFI_SSID = ""
@@ -65,7 +65,7 @@ CONFIG = {
         {
             "type": "TCPClientInterface",
             "name": "Field node to AgroNomi TCP",
-            "target_host": "Urbans-Mac-mini.local",
+            "target_host": "biotop.local",
             "target_port": 4243,
             "enabled": True,
         },

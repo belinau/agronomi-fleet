@@ -8,7 +8,7 @@ Sensors:   battery ADC only
 # ---- Node identity ----
 NODE_NAME = "GW-SUPPORT-01"
 DEVICE_TYPE = "support_node"
-FIRMWARE_VERSION = "2.7.2-mr"
+FIRMWARE_VERSION = "2.7.3-mr"
 
 # ---- WiFi ----
 WIFI_SSID = ""
@@ -62,7 +62,7 @@ CONFIG = {
             "name": "Field node to AgroNomi TCP",
             # mDNS hostname — Mac broadcasts this on the LAN so DHCP can
             # reassign IPs without breaking us.
-            "target_host": "Urbans-Mac-mini.local",
+            "target_host": "biotop.local",
             "target_port": 4243,
             "enabled": True,
         },

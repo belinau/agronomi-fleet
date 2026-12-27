@@ -8,7 +8,7 @@ Actuators: vent relay, shade PWM, fan relay (all active HIGH)
 # ---- Node identity ----
 NODE_NAME = "AN-GREENHOUSE-01"
 DEVICE_TYPE = "gh_actuator"
-FIRMWARE_VERSION = "2.0.1-mr"
+FIRMWARE_VERSION = "2.0.2-mr"
 
 # ---- WiFi ----
 WIFI_SSID = ""
@@ -68,7 +68,7 @@ CONFIG = {
         {
             "type": "TCPClientInterface",
             "name": "Field node to AgroNomi TCP",
-            "target_host": "Urbans-Mac-mini.local",
+            "target_host": "biotop.local",
             "target_port": 4243,
             "enabled": True,
         },

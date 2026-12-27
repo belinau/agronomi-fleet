@@ -13,8 +13,11 @@ from datetime import datetime
 import RNS
 from RNS.vendor import umsgpack
 
-DB_PATH = os.environ.get("DB_PATH", "./farm_data.db")
-IDENTITY_PATH = "./farm_hub.identity"
+# Resolve state next to this file, not the process cwd, so the hub behaves
+# identically when launched from a shell, a systemd unit, or an OTA tool.
+_HUB_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.environ.get("DB_PATH", os.path.join(_HUB_DIR, "farm_data.db"))
+IDENTITY_PATH = os.environ.get("IDENTITY_PATH", os.path.join(_HUB_DIR, "farm_hub.identity"))
 
 _SCHEMA_DDL = """
 CREATE TABLE IF NOT EXISTS sensor_nodes (

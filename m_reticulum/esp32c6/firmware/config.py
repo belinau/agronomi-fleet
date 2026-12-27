@@ -62,7 +62,7 @@ CONFIG = {
         {
             "type": "TCPClientInterface",
             "name": "Field node to AgroNomi TCP",
-            "target_host": "Urbans-Mac-mini.local",
+            "target_host": "biotop.local",
             "target_port": 4243,
             "enabled": True,
         },
