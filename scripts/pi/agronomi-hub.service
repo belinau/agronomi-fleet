@@ -9,9 +9,12 @@ Type=simple
 User=biotop
 Group=dialout
 WorkingDirectory=/opt/agronomi-fleet
-Environment=DB_PATH=/var/lib/agronomi/farm_data.db
-Environment=IDENTITY_PATH=/var/lib/agronomi/farm_hub.identity
+Environment=DB_PATH=/opt/agronomi-fleet/documents/farm_data.db
+Environment=IDENTITY_PATH=/opt/agronomi-fleet/documents/farm_hub.identity
 Environment=PYTHONDONTWRITEBYTECODE=1
+# RNS.panic() is os._exit(255) with no traceback; keep stdout/stderr in the journal.
+StandardOutput=journal
+StandardError=journal
 ExecStart=/opt/agronomi-fleet/.venv/bin/python3 /opt/agronomi-fleet/documents/reticulum_ingest.py
 Restart=on-failure
 RestartSec=10
@@ -22,7 +25,7 @@ TimeoutStopSec=20
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
-ReadWritePaths=/var/lib/agronomi /home/biotop/.reticulum
+ReadWritePaths=/opt/agronomi-fleet/documents /home/biotop/.reticulum
 ReadWritePaths=/dev/rnode
 ProtectHome=read-only
 

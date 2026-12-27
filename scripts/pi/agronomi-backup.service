@@ -1,0 +1,6 @@
+[Unit]
+Description=AgroNomi Fleet — consistent SQLite snapshot of hub DB + identity
+[Service]
+Type=oneshot
+User=root
+ExecStart=/opt/agronomi-fleet/scripts/pi/backup_hub.sh
