@@ -1,13 +1,58 @@
 #!/usr/bin/env python3
-# pair_rnode.py - Run on Mac
+# pair_rnode.py - Run on the Raspberry Pi with the RNode and the C6 both on USB
+#
+# Usage: python3 pair_rnode.py                        (finds both ports itself)
+#        python3 pair_rnode.py RNODE_PORT C6_PORT     (manual override)
 
 import sys
 import time
 
 import serial
+from serial.tools import list_ports
 
-RNODE_PORT = "/dev/cu.usbmodem23401"  # your RNode
-C6_PORT = "/dev/cu.usbmodem23201"  # your C6 - adjust
+ESPRESSIF_VID = 0x303A  # USB vendor ID of the C6's native USB port
+
+
+def is_rnode(port):
+    """Send the KISS detect command; only an RNode answers it."""
+    try:
+        with serial.Serial(port, 115200, timeout=0.1, exclusive=True) as s:
+            time.sleep(2)  # some boards reset when the port is opened
+            s.reset_input_buffer()
+            s.write(bytes([0xC0, 0x08, 0x73, 0xC0]))
+            reply = bytearray()
+            deadline = time.time() + 2
+            while time.time() < deadline:
+                reply.extend(s.read(64))
+                if bytes([0xC0, 0x08, 0x46]) in reply:
+                    return True
+    except serial.SerialException as e:
+        print(f"Skipping {port}: {e}")
+    return False
+
+
+def find_ports():
+    ports = [p for p in list_ports.comports() if p.vid is not None]
+    print("Looking for the RNode and the C6...")
+    rnodes = [p for p in ports if is_rnode(p.device)]
+    others = [p for p in ports if p not in rnodes]
+    # If several devices are left, keep the ones with Espressif USB
+    if len(others) > 1:
+        others = [p for p in others if p.vid == ESPRESSIF_VID]
+    if len(rnodes) == 1 and len(others) == 1:
+        return rnodes[0].device, others[0].device
+    print("Could not tell the devices apart. USB serial devices found:")
+    for p in ports:
+        role = "RNode" if p in rnodes else "not an RNode"
+        print(f"  {p.device}  {p.description}  ({role})")
+    print("Usage: python3 pair_rnode.py RNODE_PORT C6_PORT")
+    sys.exit(1)
+
+
+if len(sys.argv) == 3:
+    RNODE_PORT, C6_PORT = sys.argv[1], sys.argv[2]
+else:
+    RNODE_PORT, C6_PORT = find_ports()
 
 
 class LineReader:
@@ -27,11 +72,18 @@ class LineReader:
                     print(f"[{self.prefix}] {line}")
 
 
-print("Connecting to RNode...")
-s_rnode = serial.Serial(RNODE_PORT, 115200, timeout=0.1)
+def open_port(name, port):
+    print(f"Connecting to {name} on {port}...")
+    try:
+        # exclusive=True fails if another pyserial program has locked the port
+        return serial.Serial(port, 115200, timeout=0.1, exclusive=True)
+    except serial.SerialException as e:
+        print(f"Could not open {name}: {e}")
+        sys.exit(1)
 
-print("Connecting to ESP32-C6...")
-s_c6 = serial.Serial(C6_PORT, 115200, timeout=0.1)
+
+s_rnode = open_port("RNode", RNODE_PORT)
+s_c6 = open_port("ESP32-C6", C6_PORT)
 
 # Step 1: Trigger pairing mode on RNode and get PIN (ONLY ONCE)
 print("Triggering pairing mode on RNode...")
@@ -49,15 +101,16 @@ while time.time() < deadline:
     b = b[0]
     if b == 0xC0:
         if in_frame and len(buf) >= 5 and buf[0] == 0x62:
-            p = buf[1:5]
-            pin = (p[0] << 24) | (p[1] << 16) | (p[2] << 8) | p[3]
+            # Undo KISS escaping before reading the PIN bytes
+            data = bytes(buf[1:]).replace(b"\xdb\xdc", b"\xc0").replace(b"\xdb\xdd", b"\xdb")
+            pin = int.from_bytes(data[:4], "big")
             break
         in_frame = True
         buf = bytearray()
     elif in_frame:
         buf.append(b)
 
-if not pin:
+if pin is None:
     print("Failed to get PIN from RNode")
     s_rnode.close()
     s_c6.close()

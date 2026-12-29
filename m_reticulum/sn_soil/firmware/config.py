@@ -8,7 +8,7 @@ Sensors:   capacitive soil moisture (ADC), DS18B20 (1-wire), battery ADC
 # ---- Node identity ----
 NODE_NAME = "SN-SOIL-01"
 DEVICE_TYPE = "soil_node"
-FIRMWARE_VERSION = "2.0.2-mr"
+FIRMWARE_VERSION = "2.0.3-mr"
 
 # ---- WiFi ----
 WIFI_SSID = ""

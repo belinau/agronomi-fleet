@@ -8,7 +8,7 @@ Actuators: vent relay, shade PWM, fan relay (all active HIGH)
 # ---- Node identity ----
 NODE_NAME = "AN-GREENHOUSE-01"
 DEVICE_TYPE = "gh_actuator"
-FIRMWARE_VERSION = "2.0.2-mr"
+FIRMWARE_VERSION = "2.0.3-mr"
 
 # ---- WiFi ----
 WIFI_SSID = ""

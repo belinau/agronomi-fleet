@@ -8,7 +8,7 @@ Sensors:   battery ADC only
 # ---- Node identity ----
 NODE_NAME = "GW-SUPPORT-01"
 DEVICE_TYPE = "support_node"
-FIRMWARE_VERSION = "2.7.3-mr"
+FIRMWARE_VERSION = "2.7.4-mr"
 
 # ---- WiFi ----
 WIFI_SSID = ""

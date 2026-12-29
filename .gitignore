@@ -63,3 +63,8 @@ documents/lxmf_storage/lxmf/
 # Real WiFi/secret values live in m_reticulum/secrets/<node>/secrets.py.
 # Placeholder templates live in each node's firmware/secrets.py (tracked).
 m_reticulum/secrets/
+.omp/rules/mpremote-usb-file-transfer.md
+.omp/rules/no-rogue-infrastructure.md
+.omp/rules/node-usb-board-state.md
+.omp/rules/no-testing-from-hub-against-hub.md
+.omp/rules/verify-before-claiming.md

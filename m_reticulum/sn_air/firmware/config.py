@@ -8,7 +8,7 @@ Sensors:   DHT22 (temperature + humidity), battery ADC
 # ---- Node identity ----
 NODE_NAME = "SN-AIR-01"
 DEVICE_TYPE = "sensor_node"
-FIRMWARE_VERSION = "2.7.3-mr"
+FIRMWARE_VERSION = "2.7.4-mr"
 
 # ---- WiFi ----
 WIFI_SSID = ""

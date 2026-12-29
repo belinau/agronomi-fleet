@@ -8,7 +8,7 @@ Actuator:  pump relay (active HIGH)
 # ---- Node identity ----
 NODE_NAME = "AN-PUMP-01"
 DEVICE_TYPE = "pump_node"
-FIRMWARE_VERSION = "2.0.2-mr"
+FIRMWARE_VERSION = "2.0.3-mr"
 
 # ---- WiFi ----
 WIFI_SSID = ""

@@ -49,16 +49,30 @@ def _connect_wifi(ssid, password, timeout=15):
     import network
 
     wlan = network.WLAN(network.STA_IF)
-    wlan.active(False)
+    # After a soft reset the driver is still running from before. Disconnect
+    # first so stopping it does not raise "Wifi Internal State Error".
+    try:
+        if wlan.active() and wlan.isconnected():
+            wlan.disconnect()
+            time.sleep(0.2)
+        wlan.active(False)
+    except OSError:
+        pass
     time.sleep(0.1)
     wlan.active(True)
     if not wlan.isconnected():
         wlan.connect(ssid, password)
         start = time.ticks_ms()
+        status = wlan.status()
         while not wlan.isconnected():
+            status = wlan.status()
             if time.ticks_diff(time.ticks_ms(), start) // 1000 > timeout:
                 wlan.active(False)
-                raise RuntimeError("WiFi connection timed out")
+                raise RuntimeError(
+                    "WiFi connection timed out, driver status " + str(status)
+                + " (1001 still connecting; 201, 203, 204 no access point"
+                + " found; 202 auth failed; 205 association failed; other = driver reason code)"
+                )
             time.sleep(0.2)
     return wlan.ifconfig()[0]
 
